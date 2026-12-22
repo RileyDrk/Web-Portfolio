@@ -1,22 +1,15 @@
 import { useMemo, useState } from "react"
-import { ArrowLeft, LayoutGrid, CloudSun, Monitor, Server, Gauge, Search } from "lucide-react"
+import { ArrowLeft } from "lucide-react"
 import Reveal from "../components/Reveal"
 import ProjectLinks from "../components/ProjectLinks"
 import ProjectScreenshotGallery from "../components/ProjectScreenshotGallery"
+import TechTags from "../components/TechTags"
+import { projectIcon } from "../lib/projectIcons"
 import { buildScreenshotFigures } from "../lib/projectImages"
 import { goProjects } from "../router/useRoute"
 
-const icons = {
-  blokus: LayoutGrid,
-  weather: CloudSun,
-  portfolio: Monitor,
-  server: Server,
-  telemetry: Gauge,
-  search: Search,
-}
-
 export default function ProjectPage({ project }) {
-  const Icon = icons[project.icon] ?? LayoutGrid
+  const { Icon } = projectIcon(project.icon)
   const figures = useMemo(
     () => buildScreenshotFigures(project.slug, project.screenshots ?? []),
     [project.slug, project.screenshots],
@@ -53,16 +46,7 @@ export default function ProjectPage({ project }) {
           </h1>
           <p className="text-lg font-semibold text-[var(--accent)] mb-6">{project.subtitle}</p>
 
-          <div className="flex flex-wrap gap-2 mb-8">
-            {project.tech.map((tech) => (
-              <span
-                key={tech}
-                className="px-3 py-1 text-xs font-semibold rounded-[var(--radius-sm)] border-2 border-theme bg-surface-muted text-theme"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          <TechTags tech={project.tech} className="mb-8" />
 
           <ProjectLinks
             github={project.github}

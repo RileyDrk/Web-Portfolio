@@ -1,10 +1,12 @@
 import { useEffect } from "react"
 import Navbar from "./components/Navbar"
 import BackgroundDecals from "./components/BackgroundDecals"
+import Footer from "./components/Footer"
 import HomePage from "./pages/HomePage"
 import ProjectPage from "./pages/ProjectPage"
 import ProjectsPage from "./pages/ProjectsPage"
 import { getProjectBySlug } from "./data/projects"
+import { profile } from "./data/site"
 import { goHome, useRoute } from "./router/useRoute"
 
 export default function App() {
@@ -13,8 +15,8 @@ export default function App() {
 
   useEffect(() => {
     document.title = project
-      ? `${project.title} | Riley Drake`
-      : route.page === "projects" ? "Projects | Riley Drake" : "Riley Drake | Portfolio"
+      ? `${project.title} | ${profile.name}`
+      : route.page === "projects" ? `Projects | ${profile.name}` : `${profile.name} | Portfolio`
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
     if (route.page === "project") {
       if (!project) {
@@ -54,6 +56,8 @@ export default function App() {
           <HomePage />
         )}
       </main>
+
+      <Footer />
     </div>
   )
 }

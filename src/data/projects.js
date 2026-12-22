@@ -6,6 +6,20 @@
 
 export const projects = [
   {
+    slug: "sigkill",
+    title: "SIGKILL",
+    subtitle: "Top-down twin-stick shooter · team of 4 · Fall 2026",
+    description:
+      "A fast top-down shooter inspired by Hotline Miami: a fed-up computer science student fights through a factory and a data centre to shut down the AI running it. One hit kills, so time slow and a dash are how you survive.",
+    overview:
+      "SIGKILL was the COMP4300 (Game Programming) final project, built in C++ with SFML and ImGui by a team of four. The core loop comes from Hotline Miami: enemies die in one hit and so does the player on Normal, so every room is a puzzle you read before you act. Time slow (inspired by F.E.A.R.) and a dash give the player room to plan. Enemies stay passive until ray-cast line of sight finds the player; turrets fire on sight, and mobile enemies follow a vector-field path to the player. The player picks up a pistol, shotgun, SMG, a grenade launcher that bounces off walls, and a railgun that passes through multiple enemies, plus power-ups for rage, speed, infinite ammo, and a shield. Progress runs through an overworld map with saved progress, and every level is built in an in-game ImGui level editor. The final level is a boss fight against the AI core, with homing missiles that steer toward the player.",
+    tech: ["C++", "SFML", "ImGui", "GLSL shaders", "Game design"],
+    demo: "https://www.youtube.com/watch?v=9fGoqw9Gr2c",
+    demoLabel: "Watch trailer",
+    highlight: "Game project",
+    icon: "game",
+  },
+  {
     slug: "blokus",
     title: "Blokus",
     subtitle: "Desktop game remake · team of 4",

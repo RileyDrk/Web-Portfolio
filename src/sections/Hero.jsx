@@ -1,10 +1,15 @@
 import { useState } from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowDown, ChevronLeft, ChevronRight, Download, Github } from "lucide-react"
+import { about } from "../data/about"
 import { heroPhotos } from "../data/heroPhotos"
+import { hero, profile } from "../data/site"
+import { resumeHref, resumeLinkProps } from "../lib/resume"
 
 export default function Hero() {
   const [activePhoto, setActivePhoto] = useState(0)
   const hasMultiplePhotos = heroPhotos.length > 1
+  const resumeLink = resumeHref()
+  const showResume = Boolean(resumeLink && about.resume?.label)
 
   function changePhoto(direction) {
     setActivePhoto((current) => (current + direction + heroPhotos.length) % heroPhotos.length)
@@ -14,12 +19,22 @@ export default function Hero() {
     <section id="hero" className="photo-hero" aria-label="Introduction">
       <div className="photo-hero__intro">
         <div className="animate-fade-up">
-          <p className="photo-hero__eyebrow">Game development / Robotics / Computer vision</p>
-          <h1>I am <span>Riley Drake</span></h1>
-          <p className="photo-hero__description">
-            A developer with a curious mind. Building software, exploring new places,
-            and figuring things out along the way.
-          </p>
+          <p className="photo-hero__eyebrow">{hero.eyebrow}</p>
+          <h1>{hero.greeting} <span>{profile.name}</span></h1>
+          <p className="photo-hero__description">{hero.description}</p>
+          <div className="photo-hero__actions">
+            <a href="#projects" className="btn-primary-fill rounded-[var(--radius-lg)] px-5 py-3 text-[0.95rem]">
+              View projects <ArrowDown size={17} strokeWidth={2} aria-hidden />
+            </a>
+            {showResume && (
+              <a {...resumeLinkProps(resumeLink)} className="btn-soft-outline inline-flex items-center gap-2 rounded-[var(--radius-lg)] px-5 py-3 text-[0.95rem]">
+                <Download size={17} strokeWidth={1.85} aria-hidden /> Resume
+              </a>
+            )}
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn-soft-outline inline-flex items-center gap-2 rounded-[var(--radius-lg)] px-5 py-3 text-[0.95rem]">
+              <Github size={17} strokeWidth={1.85} aria-hidden /> GitHub<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -65,7 +80,7 @@ export default function Hero() {
         </div>
 
         <div className="photo-hero__footer">
-          <span className="photo-hero__caption">Away from the keyboard</span>
+          <span className="photo-hero__caption">{hero.photoCaption}</span>
           {hasMultiplePhotos && (
             <div className="photo-hero__controls" aria-label="Photo controls">
               <button type="button" onClick={() => changePhoto(-1)} aria-label="Previous photo">

@@ -1,18 +1,12 @@
 import { publicAssetUrl } from "./urls"
 
-const assetShots = {
-  ...import.meta.glob("../assets/projects/**/*.{png,jpg,jpeg,webp,gif,svg}", {
-    eager: true,
-    import: "default",
-  }),
-  ...import.meta.glob("../assests/projects/**/*.{png,jpg,jpeg,webp,gif,svg}", {
-    eager: true,
-    import: "default",
-  }),
-}
+const assetShots = import.meta.glob("../assets/projects/**/*.{png,jpg,jpeg,webp,gif,svg}", {
+  eager: true,
+  import: "default",
+})
 
 function assetKeyFromGlob(path) {
-  const match = path.match(/(?:assets|assests)\/projects\/(.+)$/i)
+  const match = path.match(/assets\/projects\/(.+)$/i)
   return match ? match[1].replace(/\\/g, "/").toLowerCase() : null
 }
 
@@ -53,7 +47,7 @@ function titleFromFilename(filename) {
   return base.charAt(0).toUpperCase() + base.slice(1)
 }
 
-/** Any images under assets/projects/<slug>/ (or assests typo folder). */
+/** Any images under src/assets/projects/<slug>/. */
 export function discoverScreenshots(slug) {
   const prefix = `${String(slug).toLowerCase()}/`
   return Object.entries(assetByKey)

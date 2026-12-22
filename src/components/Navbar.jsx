@@ -1,81 +1,20 @@
 import { useState, useEffect, useRef } from "react"
-import { Sun, Moon, Menu, X, Download } from "lucide-react"
+import { Menu, X, Download } from "lucide-react"
+import ThemeToggle from "./ThemeToggle"
 import { about } from "../data/about"
+import { profile, sections } from "../data/site"
+import { useTheme } from "../hooks/useTheme"
 import { resumeHref, resumeLinkProps } from "../lib/resume"
 
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#/projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
-  { href: "#organizations", label: "Organizations" },
-  { href: "#contact", label: "Contact" },
-]
-
-function ThemeToggleInner({ darkMode, onToggle, compact }) {
-  const knob = compact ? "size-[18px]" : "size-[19px]"
-  const gutter = compact ? 3 : 4
-  const darkInsetPx = compact ? 21 : 23
-  const track =
-    compact === true ? "h-[1.875rem] w-[3rem]" : "h-8 min-w-[3.625rem] w-[3.625rem]"
-  const iconInset = compact ? "left-[6px] right-[6px]" : "left-[9px] right-[9px]"
-
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      className={`relative shrink-0 ${track} rounded-[var(--radius-lg)] border-2 border-theme bg-surface-muted shadow-[var(--retro-shadow-sm)] transition-[background-color,box-shadow] duration-[var(--duration-theme)]`}
-      aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-      aria-pressed={darkMode}
-    >
-      <span
-        className={`pointer-events-none absolute ${iconInset} top-1/2 z-[1] flex -translate-y-1/2 items-center justify-between`}
-      >
-        <Sun
-          size={compact ? 12 : 13}
-          strokeWidth={2}
-          className="shrink-0 text-[var(--highlight)]"
-          aria-hidden
-        />
-        <Moon
-          size={compact ? 12 : 13}
-          strokeWidth={2}
-          className="shrink-0 text-[var(--accent)] opacity-95"
-          aria-hidden
-        />
-      </span>
-
-      <span
-        className={`pointer-events-none absolute top-1/2 z-[2] ${knob} -translate-y-1/2 rounded-[var(--radius-sm)] border-2 border-theme bg-[var(--surface)] shadow-[var(--retro-shadow-sm)] transition-[left] duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-150 motion-reduce:transition-none`}
-        style={{
-          left: darkMode ? `calc(100% - ${darkInsetPx}px)` : `${gutter}px`,
-        }}
-      />
-    </button>
-  )
-}
+/** Menu links follow the home page's section order. */
+const links = Object.entries(sections).map(([id, { nav }]) => ({ href: `#${id}`, label: nav }))
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
   const resumeLink = resumeHref()
   const showResume = Boolean(resumeLink && about.resume?.label)
-  const [darkMode, setDarkMode] = useState(() => {
-    try {
-      return localStorage.getItem("theme") !== "light"
-    } catch {
-      return true
-    }
-  })
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", darkMode)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", darkMode ? "#111214" : "#f1f8f5")
-    try {
-      localStorage.setItem("theme", darkMode ? "dark" : "light")
-    } catch {
-      // Theme switching still works when browser storage is unavailable.
-    }
-  }, [darkMode])
+  const { darkMode, toggleTheme } = useTheme()
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)")
@@ -107,7 +46,7 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             className="text-lg font-bold tracking-normal accent transition-opacity duration-300 hover:opacity-[0.92]"
           >
-            Riley Drake
+            {profile.name}
           </a>
 
           <div className="hidden lg:flex items-center text-[0.93rem] font-medium">
@@ -128,12 +67,12 @@ export default function Navbar() {
                   Resume
                 </a>
               )}
-              <ThemeToggleInner darkMode={darkMode} compact={false} onToggle={() => setDarkMode(!darkMode)} />
+              <ThemeToggle darkMode={darkMode} compact={false} onToggle={toggleTheme} />
             </div>
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggleInner darkMode={darkMode} compact onToggle={() => setDarkMode(!darkMode)} />
+            <ThemeToggle darkMode={darkMode} compact onToggle={toggleTheme} />
             <button
               ref={menuButtonRef}
               type="button"

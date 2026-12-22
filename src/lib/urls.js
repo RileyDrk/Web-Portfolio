@@ -1,4 +1,6 @@
-/** Base-relative path for Vite public/ assets (handles GitHub Pages base). */
+import { profile } from "../data/site"
+
+/** Base-relative path for Vite public/ assets (handles subdirectory hosting). */
 export function publicAssetUrl(path) {
   const trimmed = String(path ?? "").replace(/^\//, "")
   const encoded = trimmed
@@ -12,22 +14,5 @@ export function publicAssetUrl(path) {
   return `${base}${encoded}`
 }
 
-/** RFC 6068–friendly mailto: encodeURIComponent avoids + for spaces breaking some clients. */
-export function contactMailtoHref(opts = {}) {
-  const to = opts.to ?? "rileydrk123@gmail.com"
-  const cc = opts.cc ?? "radrake@mun.ca"
-  const subject = opts.subject ?? "Portfolio contact"
-  return `mailto:${to}?cc=${encodeURIComponent(cc)}&subject=${encodeURIComponent(subject)}`
-}
-
-const PRIMARY = "rileydrk123@gmail.com"
-const CC = "radrake@mun.ca"
-export const CONTACT_COPY_LINE = `${PRIMARY}\n${CC}`
-
-/** Works in any desktop/mobile browser tab (embedded previews, machines with no mailto handler). */
-export function gmailComposeHref(opts = {}) {
-  const subject = encodeURIComponent(opts.subject ?? "Portfolio contact")
-  const to = encodeURIComponent(opts.to ?? PRIMARY)
-  const cc = encodeURIComponent(opts.cc ?? CC)
-  return `https://mail.google.com/mail/?view=cm&fs=1&to=${to}&cc=${cc}&su=${subject}`
-}
+/** All contact addresses, one per line, for the "copy" button. */
+export const CONTACT_COPY_LINE = profile.emails.join("\n")

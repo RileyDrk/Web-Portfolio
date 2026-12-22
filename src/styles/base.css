@@ -1,0 +1,105 @@
+/* Document-level defaults, focus, selection, and theme utility classes. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id], #main-content {
+  scroll-margin-top: 88px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  transform: translateY(-200%);
+  padding: 12px 18px;
+  border: 2px solid var(--tropical-mint);
+  border-radius: var(--radius-lg);
+  background: var(--onyx-black);
+  color: var(--tropical-mint);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "liga" 0;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html:not(.dark) body {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+::selection {
+  background-color: color-mix(in oklch, var(--accent-soft) 55%, var(--highlight-soft));
+  color: var(--text);
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in oklch, var(--accent) 45%, var(--highlight) 55%);
+  outline-offset: 3px;
+}
+
+.dark :focus-visible {
+  outline-color: color-mix(in oklch, var(--accent) 50%, var(--highlight) 50%);
+}
+
+.bg-theme {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 18px 18px, color-mix(in srgb, var(--border) 16%, transparent) 1px, transparent 1.5px),
+    linear-gradient(180deg, var(--tone-cool) 0%, var(--bg) 46%, var(--tone-warm) 100%);
+  background-size: 36px 36px, auto;
+  transition:
+    background-color var(--duration-theme) var(--ease-gentle),
+    color var(--duration-theme) var(--ease-gentle);
+}
+
+.dark .bg-theme {
+  background-image:
+    radial-gradient(circle at 18px 18px, color-mix(in srgb, var(--border) 14%, transparent) 1px, transparent 1.5px);
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.bg-surface-muted {
+  background-color: var(--surface-muted);
+}
+
+.text-theme {
+  color: var(--text);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.border-theme {
+  border-color: var(--border);
+}
+
+.accent {
+  color: var(--accent);
+}
