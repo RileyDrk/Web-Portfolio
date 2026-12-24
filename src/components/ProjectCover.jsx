@@ -25,12 +25,10 @@ export default function ProjectCover({ project }) {
         />
       ) : (
         <div className="project-cover__illustration" aria-hidden="true">
-          <div className="project-cover__orbit" />
           <div className="project-cover__symbol">
             {Icon ? <Icon size={76} strokeWidth={1.4} /> : <span className="project-cover__initials">{theme.initials}</span>}
           </div>
           <span className="project-cover__label">{theme.label}</span>
-          <span className="project-cover__dots"><i /><i /><i /></span>
         </div>
       )}
     </div>

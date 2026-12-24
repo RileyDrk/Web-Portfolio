@@ -7,53 +7,55 @@ export const profile = {
   name: "Riley Drake",
   emails: ["rileydrk123@gmail.com", "radrake@mun.ca"],
   github: "https://github.com/RileyDrk",
+  linkedin: "https://www.linkedin.com/in/riley-drk/",
 }
 
 export const hero = {
-  eyebrow: "Game development / Robotics / Computer vision",
-  greeting: "I am",
+  /** Shown above the name like a shell prompt. */
+  prompt: "riley@paradise:~$ whoami",
+  eyebrow: "Game development | AI | Computer vision",
   description:
-    "A developer with a curious mind. Building software, exploring new places, and figuring things out along the way.",
-  photoCaption: "Away from the keyboard",
+    "A student at Memorial University of Newfoundland who loves playing and making video games as well as experimenting with AI and computer vision.",
 }
 
 /** Heading copy for each home section, in page order. `nav` is the menu label. */
 export const sections = {
   projects: {
     nav: "Projects",
-    label: "Projects",
-    title: "Highlights from recent builds",
-    intro: "Explore what I've been building. Open a card for the full story, or browse the complete collection.",
+    label: "cd ~/projects",
+    title: "School and personal projects",
   },
   about: {
     nav: "About",
-    label: "About",
+    label: "cd ~/about",
     title: "A bit about me",
   },
   skills: {
     nav: "Skills",
-    label: "Skills",
-    title: "Reliable craft, room to grow",
-    intro:
-      "Technical foundations alongside the everyday strengths that help teams ship on time—communication, collaboration, and dependable follow-through.",
+    label: "cd ~/skills",
+    title: "Tools I have experience using",
   },
   organizations: {
     nav: "Organizations",
-    label: "Beyond the classroom",
+    label: "cd ~/community",
     title: "Community & involvement",
-    intro: "Communities where I contribute to software, collaborate with peers, and keep learning.",
+    intro: "Communities where I work with others to make some cool stuff.",
   },
   contact: {
-    nav: "Contact",
-    label: "Contact",
-    title: "Available for thoughtful opportunities",
+    nav: "Socials",
+    title: "My Socials",
     intro:
-      "Roles, internships, collaborations, or a simple introduction—feel free to reach out and I'll reply when I can.",
+      "Open to collaborations or a simple introduction. Feel free to reach out and I'll reply when I can.",
   },
 }
 
+export const photosPage = {
+  label: "ls ~/photos",
+  title: "Photos",
+  intro: "Places I've been, away from the keyboard.",
+}
+
 export const projectsPage = {
-  label: "Project archive",
+  label: "ls ~/projects",
   title: "All projects",
-  intro: "Every project in one place. Select a card for its complete write-up, screenshots, code snippets, and links.",
 }

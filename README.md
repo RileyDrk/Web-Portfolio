@@ -82,7 +82,7 @@ public/         Static files served as-is: resume, favicon, project screenshots
 | Order of the home sections | [HomePage.jsx](src/pages/HomePage.jsx) (keep [site.js](src/data/site.js) `sections` in the same order: it drives the menu) |
 | Project icons and fallback cover artwork | [projectIcons.js](src/lib/projectIcons.js) |
 | Colour themes | [theme.css](src/styles/theme.css) |
-| Hero carousel photos | [heroPhotos.js](src/data/heroPhotos.js) |
+| Photos (home strip and Photos page) | Drop files in `src/assets/photos/`; names and descriptions in [photoDetails.js](src/data/photoDetails.js) |
 | Downloadable résumé | [Riley Drake Resume.pdf](<public/Riley Drake Resume.pdf>) |
 | Favicon | [favicon.svg](public/favicon.svg) |
 

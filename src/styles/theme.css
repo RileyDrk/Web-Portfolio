@@ -3,14 +3,23 @@
 /* Onyx black, royal purple, and tropical mint. */
 :root {
   color-scheme: light;
-  --font-sans: "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+  /* Plex Sans for reading; JetBrains Mono for headings, labels, tags, and code. */
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+
+  /* Type scale: display (hero) > page title > section > item. */
+  --text-display: clamp(2.6rem, 1.6rem + 4vw, 4.5rem);
+  --text-page: clamp(2.2rem, 1.6rem + 2.4vw, 3.25rem);
+  --text-section: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-item: 1.25rem;
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
   --duration-theme: 0.35s;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.7rem;
-  --radius-lg: 0.85rem;
-  --radius-xl: 1.15rem;
+  /* Near-square corners: they match the hard offset shadows and terminal styling. */
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
 
   --onyx-black: #111214;
   --royal-purple: #7851a9;
@@ -27,17 +36,11 @@
   --accent-fill: var(--royal-purple);
   --accent-secondary: var(--ink-mint);
   --accent-soft: color-mix(in srgb, var(--royal-purple) 12%, transparent);
-  --glow: color-mix(in srgb, var(--royal-purple) 15%, transparent);
   --accent-foreground: #ffffff;
   --highlight: var(--ink-mint);
-  --detail: var(--tropical-mint);
   --highlight-soft: color-mix(in srgb, var(--tropical-mint) 42%, transparent);
-  --highlight-muted: color-mix(in srgb, var(--tropical-mint) 25%, var(--surface));
-  --tone-warm: color-mix(in srgb, var(--royal-purple) 3%, var(--bg));
-  --tone-cool: color-mix(in srgb, var(--tropical-mint) 12%, var(--bg));
-  --tone-band: color-mix(in srgb, var(--tropical-mint) 18%, var(--bg));
   --border-muted: color-mix(in srgb, var(--border) 18%, transparent);
-  --border-section: color-mix(in srgb, var(--tropical-mint) 35%, var(--border));
+  --border-section: color-mix(in srgb, var(--royal-purple) 35%, var(--border));
   --shadow-ink: color-mix(in srgb, var(--onyx-black) 35%, var(--tropical-mint));
   --retro-shadow: 3px 3px 0 var(--shadow-ink);
   --retro-shadow-sm: 2px 2px 0 var(--shadow-ink);
@@ -58,17 +61,11 @@
   --accent-fill: var(--royal-purple);
   --accent-secondary: var(--tropical-mint);
   --accent-soft: color-mix(in srgb, var(--royal-purple) 18%, transparent);
-  --glow: color-mix(in srgb, var(--tropical-mint) 12%, transparent);
   --accent-foreground: #ffffff;
   --highlight: var(--tropical-mint);
-  --detail: var(--tropical-mint);
   --highlight-soft: color-mix(in srgb, var(--tropical-mint) 12%, transparent);
-  --highlight-muted: color-mix(in srgb, var(--tropical-mint) 8%, var(--surface));
-  --tone-warm: var(--onyx-black);
-  --tone-cool: var(--onyx-black);
-  --tone-band: var(--onyx-black);
   --border-muted: color-mix(in srgb, var(--border) 24%, transparent);
-  --border-section: color-mix(in srgb, var(--tropical-mint) 18%, var(--border));
+  --border-section: color-mix(in srgb, var(--royal-purple) 18%, var(--border));
   --shadow-ink: #08090b;
   --retro-shadow: 5px 5px 0 var(--shadow-ink);
   --retro-shadow-sm: 3px 3px 0 var(--shadow-ink);

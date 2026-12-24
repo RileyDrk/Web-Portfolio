@@ -1,5 +1,5 @@
 /**
- * Projects — edit summaries here; add screenshots & snippets per project.
+ * Projects: edit summaries here; add screenshots & snippets per project.
  * Screenshots: public/projects/<slug>/your-image.png OR src/assets/projects/<slug>/
  * src in each screenshot must match the real filename (case-sensitive on some hosts).
  */
@@ -7,6 +7,7 @@
 export const projects = [
   {
     slug: "sigkill",
+    featured: true,
     title: "SIGKILL",
     subtitle: "Top-down twin-stick shooter · team of 4 · Fall 2026",
     description:
@@ -16,19 +17,148 @@ export const projects = [
     tech: ["C++", "SFML", "ImGui", "GLSL shaders", "Game design"],
     demo: "https://www.youtube.com/watch?v=9fGoqw9Gr2c",
     demoLabel: "Watch trailer",
-    highlight: "Game project",
+    highlight: "Course Final",
     icon: "game",
+    screenshots: [
+      {
+        src: "projects/sigkill/title-screen.jpg",
+        alt: "SIGKILL title screen: the game's logo over pixel art of a broken robot slumped among server racks in a red-lit factory",
+        caption: "Title screen from the SIGKILL trailer.",
+      },
+    ],
+    contributions: [
+      {
+        title: "Flow-field pathfinding",
+        body:
+          "Every enemy shares one map instead of running its own search. A breadth-first search spreads out from the player's tile across the whole level and stores each tile's distance to the player. It only reruns when the player moves to a new tile, and the map is padded by a room on every side so nothing can walk off it.",
+      },
+      {
+        title: "Waypoints that cut corners",
+        body:
+          "Enemies walk downhill on that distance map, then skip ahead to the farthest point they can reach in a straight line, so they move like people instead of along grid lines. Each shortcut is checked with three parallel rays (centre and both sides) so the enemy's body actually fits through the gap.",
+      },
+      {
+        title: "Steering",
+        body:
+          "Enemies ease their velocity toward where they want to go instead of snapping to it, using the steering formula from the course, changed so it also works when an enemy starts from a standstill. They slow to a stop the same way.",
+      },
+      {
+        title: "Sight, memory, and range",
+        body:
+          "Enemies stay put until a ray cast against vision-blocking tiles finds the player. Once they've seen you they keep chasing. Armed enemies stop at their weapon's range when they have a clear shot, and patrolling enemies turn to face you and fire.",
+      },
+      {
+        title: "Keeping it fast",
+        body:
+          "Line checks first skip every wall outside the line's bounding box, enemies re-plan on staggered frames so they don't all recalculate at once, and an enemy that gets stuck re-centres itself on its tile to recover its path.",
+      },
+      {
+        title: "Enemy weapons and drops",
+        body:
+          "Enemies carry the same weapons the player uses, set per enemy in the level editor. When one dies it drops its weapon with 75 to 100% of the magazine left, and the player can pick it up.",
+      },
+      {
+        title: "Overworld map",
+        body:
+          "Built the overworld level that ties the game's levels together, along with the level editor changes it needed.",
+      },
+    ],
+    snippets: [
+      {
+        title: "Flow field (BFS from the player)",
+        language: "cpp",
+        caption:
+          "Scene_Play.cpp: one breadth-first search gives every tile its distance to the player. It returns early unless the player has moved to a new tile.",
+        code: `void Scene_Play::sVectorField()
+{
+    const auto& player = m_player->get<CTransform>();
+    Vec2i goal = getGrid(player.pos);
+    Vec2i previous = getGrid(player.prevPos);
+
+    // bounds check, player shouldnt be outside the map
+    if (goal.x < 0 || goal.x >= m_mapWidth || goal.y < 0 || goal.y >= m_mapHeight) { return; }
+
+    // check for any changes to player pos
+    if (!m_distances.empty() && goal.x == previous.x && goal.y == previous.y) { return; }
+
+    float unvisited = -1.0f;
+    float blocked = 1000.0f;
+    m_distances.assign(m_mapHeight, std::vector<float>(m_mapWidth, unvisited));
+
+    // mark every wall cell as blocked
+    for (const auto& tile : m_solidTiles)
+    {
+        if (!tile->isActive()) { continue; }
+
+        Vec2i cell = getGrid(tile->get<CTransform>().pos);
+        if (cell.x >= 0 && cell.x < m_mapWidth && cell.y >= 0 && cell.y < m_mapHeight)
+        {
+            m_distances[cell.y][cell.x] = blocked;
+        }
+    }
+
+    // BFS outward from the players cell
+    Vec2i directions[] = { {0, -1}, {-1, 0}, {1, 0}, {0, 1} };
+    std::queue<Vec2i> gridsToExplore;
+    m_distances[goal.y][goal.x] = 0.0f;
+    gridsToExplore.push(goal);
+
+    while (!gridsToExplore.empty())
+    {
+        Vec2i current = gridsToExplore.front();
+        gridsToExplore.pop();
+
+        float nextDistance = m_distances[current.y][current.x] + 1.0f;
+
+        for (const auto& direction : directions)
+        {
+            Vec2i neighbor = current + direction;
+
+            // bounds check
+            if (neighbor.x < 0 || neighbor.x >= m_mapWidth || neighbor.y < 0 || neighbor.y >= m_mapHeight) { continue; }
+
+            // explored or wall check
+            if (m_distances[neighbor.y][neighbor.x] != unvisited) { continue; }
+
+            m_distances[neighbor.y][neighbor.x] = nextDistance;
+            gridsToExplore.push(neighbor);
+        }
+    }
+}`,
+      },
+      {
+        title: "Does the enemy fit?",
+        language: "cpp",
+        caption:
+          "Scene_Play.cpp: a shortcut only counts if the centre line and both side lines are clear, so wide enemies don't clip corners.",
+        code: `// checks the path between two points if its got any obsticles
+bool Scene_Play::canWalk(const Vec2f& from, const Vec2f& to, const Vec2f& halfSize)
+{
+    Vec2f dir = to - from;
+    if (dir.length() == 0.0f) { return true; }
+    dir.normalize();
+
+    // we also check the path of two lines on either side of the NPC or rather its sides
+    // so we can make sure we fit in, we also subtract a little to make it so if it perfectly fits
+    // it will still return as a possible path instead of thinking its blocked
+    const Vec2f side = Vec2f{ -dir.y, dir.x } * (std::max(halfSize.x, halfSize.y) - 2);
+
+    if (lineClear(from, to) && lineClear(from + side, to + side) && lineClear(from - side, to - side)) { return true; }
+    return false;
+}`,
+      },
+    ],
   },
   {
     slug: "blokus",
     title: "Blokus",
     subtitle: "Desktop game remake · team of 4",
     description:
-      "Rebuilt the Blokus board game in Java alongside three classmates—from game rules and turn logic to a playable UI—so pieces, collisions, and win conditions behave like the real tabletop experience.",
+      "Rebuilt the Blokus board game in Java alongside three classmates, from game rules and turn logic to a playable UI that handles piece placement, collisions, and win conditions.",
     overview:
-      "We built this over four full iterations with three classmates in my Java class. The goal was to recreate Blokus as a desktop Swing game—from an empty board through legal placement, turn order, piece state, and win checking. The course also required design work alongside the runnable build: logical architecture, sequence, class, and related UML diagrams that show how the UI, controller, and domain model fit together. I contributed to game logic and computer-player heuristics; the diagrams below summarize the layered structure of the app and the click-to-place flow on the board.",
+      "We built this over four full iterations with three classmates in my Java class. The goal was to recreate Blokus as a desktop Swing game, from an empty board through legal placement, turn order, piece state, and win checking. The course also required design work alongside the runnable build: logical architecture, sequence, class, and related UML diagrams that show how the UI, controller, and domain model fit together. I contributed to game logic and computer-player heuristics; the diagrams below summarize the layered structure of the app and the click-to-place flow on the board.",
     tech: ["Java", "Swing", "OOP", "Game logic"],
-    highlight: "Collaboration",
+    highlight: "Course Project",
     icon: "blokus",
     screenshots: [
       {
@@ -148,10 +278,11 @@ private int countNewCorners(MoveOption move, Piece test, int playerIdx) {
   },
   {
     slug: "fsae-dashboard-telemetry",
+    featured: true,
     title: "FSAE Dashboard & Telemetry",
     subtitle: "FormulaMUN electric vehicle software | 2026-present",
     description:
-      "Developing the dashboard and telemetry software for FormulaMUN's electric vehicle, turning live CAN data into clear vehicle and driver information.",
+      "Developing the dashboard and telemetry software for FormulaMUN's electric vehicle, turning live CAN data into clear vehicle and driver information for a 60FPS display.",
     overview:
       "As a FormulaMUN software team member, I am developing a dashboard using Qt/QML and C++ for displaying vehicle data and driver information, alongside telemetry software that collects, processes, and displays live data from the CAN system. I also built a testing interface and reusable modules to support future vehicle integration and development.",
     tech: ["C++", "Qt/QML", "CAN", "Real-time data"],
@@ -167,10 +298,11 @@ private int countNewCorners(MoveOption move, Piece test, int playerIdx) {
   },
   {
     slug: "weather-dashboard",
+    featured: true,
     title: "Weather Dashboard",
-    subtitle: "Live conditions in the browser",
+    subtitle: "Personal Project",
     description:
-      "A responsive weather dashboard built with React and Vite, styled with Tailwind CSS. Search locations, scan the current snapshot, and keep the layout comfortable on phone and desktop.",
+      "A responsive weather dashboard built with React and Vite, styled with Tailwind CSS. Learning experience to teach myself API usage as well as web development.",
     overview:
       "Hosted at weather.rileydrake.ca on an NGINX-backed deployment. The React and Vite front end geocodes city search, pulls multi-day forecast and environmental data from Open-Meteo, and keeps hourly charts and day summaries readable on phone and desktop.",
     tech: ["React", "Vite", "Tailwind CSS", "APIs"],
@@ -288,40 +420,35 @@ private int countNewCorners(MoveOption move, Piece test, int playerIdx) {
     ],
   },
   {
-    slug: "a-star-search-ai",
-    title: "A* Search & AI",
-    subtitle: "Pathfinding algorithms | Winter 2026",
-    description:
-      "Implemented A* pathfinding with priority queues, open and closed lists, and heuristics for different movement costs and search strategies.",
-    overview:
-      "This artificial intelligence project focused on implementing and evaluating A* pathfinding. I worked with priority queues, open and closed lists, and heuristic approaches to compare how movement costs and search strategies affect results.",
-    tech: ["Java", "A* Search", "Algorithms", "Heuristics"],
-    highlight: "AI coursework",
-    icon: "search",
-  },
-  {
     slug: "portfolio-website",
     title: "Portfolio Website",
     subtitle: "Responsive personal portfolio",
     description:
-      "The website you are viewing: a responsive portfolio designed to showcase my work, skills, and development process through detailed project pages.",
+      "The website you are viewing, built both to experiment with web development and to display my projects and skills.",
     overview:
       "I built this portfolio as a central place for my work and as a project in its own right. The site is composed of reusable React components and data-driven content, making it straightforward to add projects without duplicating page layouts. Each project gets its own route for a fuller write-up, screenshots, links, and code examples while the main page stays focused and easy to browse.",
     tech: ["React", "JavaScript", "HTML", "CSS"],
     demo: "https://rileydrake.ca",
-    highlight: "Personal site",
+    highlight: "Solo Build",
     icon: "portfolio",
+    screenshots: [
+      {
+        src: "projects/portfolio-website/home.jpg",
+        alt: "Portfolio home page in dark mode: the name Riley Drake in purple monospace beside a travel photo carousel",
+        caption: "The home page hero in dark mode.",
+      },
+    ],
   },
   {
     slug: "nginx-hosting-server",
     title: "Home Lab",
-    subtitle: "Self-hosted websites, game servers, and databases",
+    subtitle: "Self-hosted websites, game servers",
     description:
-      "A self-managed home lab hosting websites, applications, and game servers, with AMP server management and databases supporting my other projects.",
+      "A self-managed home lab hosting websites, applications, and game servers, with AMP server management.",
     overview:
-      "I configured and maintain an Ubuntu-based home lab for websites, applications, and dedicated game servers. I manage web hosting with NGINX, DNS, SSL certificates, and port forwarding, use AMP and SteamCMD to manage game servers, and manage databases that support my other projects. The lab also hosts deployment workflows for my portfolio and other web applications.",
-    tech: ["Ubuntu", "NGINX", "AMP", "SteamCMD", "Database management", "SSL"],
-    highlight: "Infrastructure",
+      "I host game servers for my friends and me to play games such as Minecraft, Project Zomboid, and Rust. The same server also hosts this site and my other web projects using NGINX.",
+    tech: ["Ubuntu", "NGINX", "AMP", "SteamCMD", "SSL"],
+    highlight: "Solo Build",
     icon: "server",
   },
 ]
@@ -330,5 +457,6 @@ export function getProjectBySlug(slug) {
   return projects.find((project) => project.slug === slug)
 }
 
-/** The home carousel follows project order, capped at ten; the archive shows all. */
-export const homeProjects = projects.slice(0, 10)
+/** Home page: `featured: true` projects get the large layout, the rest are small cards. The archive shows all. */
+export const featuredProjects = projects.filter((project) => project.featured)
+export const otherProjects = projects.filter((project) => !project.featured)

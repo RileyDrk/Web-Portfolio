@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 
-export default function Reveal({ children, className = "", delayMs = 0, style, ...props }) {
+export default function Reveal({ children, className = "", ...props }) {
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
 
@@ -24,16 +24,10 @@ export default function Reveal({ children, className = "", delayMs = 0, style, .
     return () => observer.disconnect()
   }, [])
 
-  const mergedStyle = {
-    ...(delayMs ? { "--reveal-delay": `${delayMs}ms` } : {}),
-    ...style,
-  }
-
   return (
     <div
       ref={ref}
       className={`reveal-on-scroll ${shown ? "is-visible" : ""} ${className}`.trim()}
-      style={mergedStyle}
       {...props}
     >
       {children}

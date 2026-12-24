@@ -1,14 +1,25 @@
 import { useEffect, useRef, useState } from "react"
-import { Download } from "lucide-react"
+import { FileText, Github, Linkedin } from "lucide-react"
 import Reveal from "../components/Reveal"
 import { about } from "../data/about"
 import { profile, sections } from "../data/site"
 import { resumeHref, resumeLinkProps } from "../lib/resume"
 import { CONTACT_COPY_LINE } from "../lib/urls"
 
-export default function Contact() {
+const external = { target: "_blank", rel: "noopener noreferrer" }
+
+/** The clickable icon row (emails are listed below it): anything without a URL is left out. */
+function socialLinks() {
   const resumeLink = resumeHref()
-  const showResume = Boolean(resumeLink && about.resume?.label)
+  return [
+    profile.github && { label: "GitHub", Icon: Github, props: { href: profile.github, ...external }, newTab: true },
+    profile.linkedin && { label: "LinkedIn", Icon: Linkedin, props: { href: profile.linkedin, ...external }, newTab: true },
+    resumeLink && about.resume?.label && { label: "Resume", Icon: FileText, props: resumeLinkProps(resumeLink) },
+  ].filter(Boolean)
+}
+
+export default function Contact() {
+  const links = socialLinks()
 
   const [copyState, setCopyState] = useState("idle")
   const copyTimerRef = useRef(null)
@@ -29,32 +40,43 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="px-6 pt-24 pb-20 md:pt-32 md:pb-24">
+    <section id="contact" className="px-6 py-16 md:py-24">
       <div className="max-w-6xl mx-auto">
-        <Reveal delayMs={40}>
-          <div className="contact-panel contact-panel-surface relative rounded-[var(--radius-xl)] border-2 border-theme overflow-hidden p-6 sm:p-10 md:p-16 text-center">
-            <div
-              className="contact-panel-deco absolute -top-24 left-1/2 -translate-x-1/2 w-[min(92vw,26rem)] h-40 pointer-events-none"
-              aria-hidden
-            />
-
+        <Reveal>
+          <div className="contact-panel contact-panel-surface relative rounded-[var(--radius-xl)] border-2 border-theme overflow-hidden p-8 md:p-12 text-center">
             <div className="relative max-w-xl mx-auto">
-              <p className="section-label mb-4">{sections.contact.label}</p>
-              <h2 className="text-[clamp(1.5rem,6vw,3rem)] font-bold text-theme mb-5 tracking-normal text-balance">
+              {sections.contact.label && <p className="section-label mb-2">{sections.contact.label}</p>}
+              <h2 className="type-section text-theme mb-4">
                 {sections.contact.title}
               </h2>
-              <p className="text-muted text-lg mb-8 leading-relaxed">{sections.contact.intro}</p>
+              {sections.contact.intro && <p className="text-muted text-lg mb-8 leading-relaxed">{sections.contact.intro}</p>}
 
-              <div className="flex flex-col items-stretch gap-4 max-w-sm mx-auto w-full">
-                {showResume && (
-                  <a
-                    {...resumeLinkProps(resumeLink)}
-                    className="btn-primary-fill inline-flex justify-center items-center gap-2 rounded-[var(--radius-xl)] px-10 py-[1rem] text-[1.025rem]"
-                  >
-                    <Download size={18} strokeWidth={1.85} aria-hidden />
-                    Resume
-                  </a>
-                )}
+              <ul className="flex flex-wrap justify-center gap-4" aria-label="Social links">
+                {links.map((link) => {
+                  const { label, props, newTab } = link
+                  const Icon = link.Icon
+                  return (
+                    <li key={label}>
+                      <a {...props} className="social-link">
+                        <Icon size={28} strokeWidth={1.7} aria-hidden />
+                        <span className="social-link__label">{label}</span>
+                        {newTab && <span className="sr-only"> (opens in a new tab)</span>}
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+
+              <div className="mt-8 flex flex-col items-center gap-2 text-[0.78rem] sm:text-[0.8125rem]">
+                <ul className="px-2 flex flex-wrap justify-center gap-x-6 gap-y-2">
+                  {profile.emails.map((address) => (
+                    <li key={address}>
+                      <a href={`mailto:${address}`} className="font-mono tracking-normal text-muted break-all hover:underline underline-offset-4">
+                        {address}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
                 <button
                   type="button"
                   aria-live="polite"
@@ -64,17 +86,6 @@ export default function Contact() {
                   {copyState === "copied" ? "Copied to clipboard!" : "Copy email addresses"}
                 </button>
               </div>
-
-              <ul className="mt-10 px-2 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[0.78rem] sm:text-[0.8125rem]">
-                {profile.emails.map((address) => (
-                  <li key={address}>
-                    <a href={`mailto:${address}`} className="font-mono tracking-normal text-muted break-all hover:underline underline-offset-4">
-                      {address}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="sr-only">Email contact addresses and resume download.</p>
             </div>
           </div>
         </Reveal>

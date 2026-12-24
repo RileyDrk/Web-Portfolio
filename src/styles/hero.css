@@ -1,30 +1,35 @@
-/* Home page hero: introduction and photo carousel. */
+/* Home page hero: introduction, photo carousel, and the shared photo viewer. */
 
-/* Spacious introduction and framed travel photos. */
+/*
+ * Photo-led hero: a compact introduction on the left and a one-photo-at-a-time carousel
+ * taking the rest of the width. Both edges line up with the nav.
+ */
 .photo-hero {
+  --hero-gutter: max(24px, calc((100% - 1152px) / 2 + 24px));
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(32px, 5vw, 72px);
-  width: min(100%, 1280px);
-  min-height: max(680px, calc(100svh - 70px));
-  margin: 0 auto;
-  padding: 48px clamp(24px, 5vw, 64px) 64px;
+  gap: clamp(32px, 4vw, 64px);
+  min-height: calc(100svh - 4.125rem);
+  padding: clamp(32px, 4vh, 48px) var(--hero-gutter);
   color: var(--text);
 }
 
 .photo-hero__intro {
-  position: relative;
-  display: flex;
-  align-items: center;
   min-width: 0;
-  align-self: stretch;
-  padding: 48px 0;
+}
+
+.photo-hero__prompt {
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 0.9rem + 0.45vw, 1.25rem);
+  color: var(--text-muted);
 }
 
 .photo-hero__eyebrow {
   max-width: 440px;
-  margin-bottom: 20px;
+  font-family: var(--font-mono);
+  margin-bottom: 24px;
   font-size: clamp(0.65rem, 1.1vw, 0.85rem);
   line-height: 1.8;
   letter-spacing: 0.15em;
@@ -34,16 +39,14 @@
 
 .photo-hero h1 {
   margin-bottom: 24px;
-  font-family: var(--font-sans);
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
+  /* A touch smaller than the site display size so the name fits the narrower column. */
+  font-size: clamp(2.4rem, 1.4rem + 2.6vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
   color: var(--text);
 }
 
-.photo-hero h1 span {
+.photo-hero h1 > span {
   display: block;
   color: var(--accent);
 }
@@ -51,9 +54,9 @@
 .photo-hero__description {
   max-width: 620px;
   border-top: 2px solid var(--border-section);
-  padding-top: 22px;
-  font-size: clamp(0.85rem, 1.25vw, 1rem);
-  line-height: 1.9;
+  padding-top: 24px;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);
+  line-height: 1.7;
   color: var(--text-muted);
 }
 
@@ -64,120 +67,201 @@
   margin-top: 32px;
 }
 
-.photo-hero__roller {
-  position: relative;
+/* --- Photo carousel: one photo at a time, scaled to fit the frame. --- */
+.photo-stage {
+  --stage-height: clamp(340px, calc(100svh - 240px), 780px);
   min-width: 0;
-  min-height: 0;
-  padding: 10px;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-xl);
-  background: var(--surface);
-  box-shadow: var(--retro-shadow);
 }
 
-.photo-hero__photos {
-  position: relative;
-  height: clamp(380px, 62svh, 620px);
-  min-height: 0;
-  overflow: hidden;
-  border-radius: var(--radius-sm);
-  background: var(--surface-muted);
+.photo-stage:focus-visible {
+  outline-offset: 8px;
 }
 
-.photo-hero__slide {
-  position: absolute;
-  inset: 0;
+.photo-stage__header {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
-.photo-hero__slide.is-active { opacity: 1; }
-
-.photo-hero__blur {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: blur(40px) brightness(0.7);
-  opacity: 0.5;
-  transform: scale(1.15);
-  pointer-events: none;
-}
-
-.photo-hero__photo {
-  position: relative;
-  display: block;
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  box-shadow: 0 0 32px rgb(0 0 0 / 12%);
-}
-
-.photo-hero__footer {
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  padding: 14px 4px 4px;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
-.photo-hero__caption {
-  font-size: 0.65rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-}
-
-.photo-hero__controls {
+.photo-stage__tools {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.7rem;
-  font-variant-numeric: tabular-nums;
+}
+
+.photo-stage__tools button,
+.photo-lightbox__controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.photo-stage__tools button:hover,
+.photo-lightbox__controls button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.photo-stage__frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--stage-height);
+}
+
+.photo-stage__photo,
+.photo-grid__photo {
+  display: block;
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-muted);
+  box-shadow: var(--retro-shadow-sm);
+  cursor: zoom-in;
+  transition: transform 0.15s steps(2, end), box-shadow 0.15s steps(2, end), border-color 0.15s ease;
+}
+
+.photo-stage__photo {
+  max-width: 100%;
+  max-height: 100%;
+  animation: fade-in 0.35s var(--ease-gentle) both;
+}
+
+.photo-stage__photo:hover,
+.photo-grid__photo:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--accent);
+  box-shadow: var(--retro-shadow);
+}
+
+/* The photo keeps its own shape and shrinks to fit inside the frame. */
+.photo-stage__photo img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(var(--stage-height) - 4px);
+  width: auto;
+  height: auto;
+}
+
+.photo-grid__photo {
+  width: 100%;
+}
+
+.photo-grid__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo-stage__caption {
+  margin-right: 6px;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
-.photo-hero__controls button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--retro-shadow-sm);
-  color: var(--text);
-  transition: background 0.2s ease, border-color 0.2s ease;
-  cursor: pointer;
+.photo-stage__count {
+  margin-left: 0.75ch;
+  opacity: 0.75;
 }
 
-.photo-hero__controls button:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+/* --- Placeholder slots --- */
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.8rem;
 }
 
-.photo-hero :focus-visible { outline-color: var(--accent); }
+/* --- Full-screen viewer --- */
+.photo-lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: clamp(12px, 3vw, 32px);
+  border: 0;
+  background: transparent;
+  color: #f1f6f3;
+}
 
-@media (max-width: 767px) {
+.photo-lightbox::backdrop {
+  background: rgb(8 9 11 / 92%);
+}
+
+.photo-lightbox__figure {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+}
+
+.photo-lightbox__image {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  object-fit: contain;
+}
+
+.photo-lightbox__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+
+.photo-lightbox__controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.photo-lightbox__controls button {
+  background: #151618;
+  color: #f1f6f3;
+  border-color: #4b4d52;
+}
+
+.photo-hero :focus-visible,
+.photo-lightbox :focus-visible { outline-color: var(--accent); }
+
+/* Narrower screens: introduction first, then the carousel underneath. */
+@media (max-width: 1023px) {
   .photo-hero {
     grid-template-columns: minmax(0, 1fr);
-    height: auto;
     min-height: 0;
-    gap: 24px;
-    padding: 24px 24px 48px;
+    gap: 48px;
+    padding: 32px var(--hero-gutter) 48px;
   }
-  .photo-hero__intro { padding: 32px 0; }
+  .photo-stage { --stage-height: clamp(300px, 60svh, 560px); }
+}
+
+@media (max-width: 767px) {
   .photo-hero h1 { font-size: clamp(2.4rem, 9vw, 4rem); }
-  .photo-hero__photos { height: clamp(320px, 55svh, 480px); }
+  .photo-stage { --stage-height: clamp(260px, 55svh, 440px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo-hero__slide { transition: none; }
+  .photo-stage__photo,
+  .photo-grid__photo { transition: none; animation: none; }
+  .photo-stage__photo:hover,
+  .photo-grid__photo:hover { transform: none; }
 }

@@ -20,3 +20,11 @@ test("the resume and favicon are available to the built site", () => {
     assert.ok(existsSync(new URL(`../public/${path}`, import.meta.url)), `Missing ${path}`)
   }
 })
+
+test("every photo with details exists and is described", async () => {
+  const { photoDetails } = await import("../src/data/photoDetails.js")
+  for (const [file, details] of Object.entries(photoDetails)) {
+    assert.ok(existsSync(new URL(`../src/assets/photos/${file}`, import.meta.url)), `Missing src/assets/photos/${file}`)
+    assert.ok(details.alt?.trim() || details.place?.trim(), `${file} needs an alt description or a place`)
+  }
+})

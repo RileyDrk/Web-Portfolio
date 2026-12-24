@@ -1,10 +1,8 @@
 import { useState, useEffect, useRef } from "react"
-import { Menu, X, Download } from "lucide-react"
+import { Menu, X } from "lucide-react"
 import ThemeToggle from "./ThemeToggle"
-import { about } from "../data/about"
 import { profile, sections } from "../data/site"
 import { useTheme } from "../hooks/useTheme"
-import { resumeHref, resumeLinkProps } from "../lib/resume"
 
 /** Menu links follow the home page's section order. */
 const links = Object.entries(sections).map(([id, { nav }]) => ({ href: `#${id}`, label: nav }))
@@ -12,8 +10,6 @@ const links = Object.entries(sections).map(([id, { nav }]) => ({ href: `#${id}`,
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef(null)
-  const resumeLink = resumeHref()
-  const showResume = Boolean(resumeLink && about.resume?.label)
   const { darkMode, toggleTheme } = useTheme()
 
   useEffect(() => {
@@ -58,15 +54,6 @@ export default function Navbar() {
               ))}
             </div>
             <div className="flex items-center gap-3 ml-6 pl-6 xl:ml-10 xl:pl-10 border-l border-theme/60">
-              {showResume && (
-                <a
-                  {...resumeLinkProps(resumeLink)}
-                  className="btn-soft-outline inline-flex items-center gap-2 rounded-[var(--radius-lg)] border px-4 py-2 text-[0.86rem] font-semibold"
-                >
-                  <Download size={16} strokeWidth={1.85} aria-hidden />
-                  Resume
-                </a>
-              )}
               <ThemeToggle darkMode={darkMode} compact={false} onToggle={toggleTheme} />
             </div>
           </div>
@@ -99,17 +86,6 @@ export default function Navbar() {
                 {label}
               </a>
             ))}
-            <div className="flex items-center gap-6 px-3 pt-4 mt-3 border-t border-theme text-sm font-semibold">
-              {showResume && (
-                <a
-                  {...resumeLinkProps(resumeLink)}
-                  className="inline-flex items-center gap-2 accent"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <Download size={18} aria-hidden /> Resume
-                </a>
-              )}
-            </div>
           </div>
         )}
       </div>

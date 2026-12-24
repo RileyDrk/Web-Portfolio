@@ -29,3 +29,8 @@ test("encoded slugs resolve without crashing on malformed URLs", () => {
     assert.deepEqual(parseRoute({ hash }), { page: "home" })
   }
 })
+
+test("the photos page has its own route", () => {
+  assert.deepEqual(parseRoute({ hash: "#/photos" }), { page: "photos" })
+  assert.deepEqual(parseRoute({ pathname: "/photos/" }), { page: "photos" })
+})

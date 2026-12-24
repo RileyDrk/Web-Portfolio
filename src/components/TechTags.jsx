@@ -9,7 +9,7 @@ export default function TechTags({ tech = [], interactive = false, className = "
       {tech.map((item) => (
         <li
           key={item}
-          className={`px-3 py-1 text-xs font-semibold rounded-[var(--radius-sm)] border-2 border-theme bg-surface-muted text-theme ${hover}`.trim()}
+          className={`mono px-3 py-1 text-xs font-semibold rounded-[var(--radius-sm)] border-2 border-theme bg-surface-muted text-theme ${hover}`.trim()}
         >
           {item}
         </li>

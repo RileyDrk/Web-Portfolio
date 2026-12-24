@@ -1,4 +1,4 @@
-import { Code2, Layers, Sparkles, Users } from "lucide-react"
+import { Code2, Layers, Wrench } from "lucide-react"
 import Reveal from "../components/Reveal"
 import { Section, SectionHeading } from "../components/Section"
 import { sections } from "../data/site"
@@ -7,8 +7,7 @@ import { skillGroups } from "../data/skills"
 const icons = {
   code: Code2,
   layers: Layers,
-  sparkles: Sparkles,
-  professional: Users,
+  wrench: Wrench,
 }
 
 export default function Skills() {
@@ -16,30 +15,20 @@ export default function Skills() {
     <Section id="skills" bordered>
       <SectionHeading {...sections.skills} />
 
-      <div className="grid sm:grid-cols-2 gap-6 lg:gap-8">
-        {skillGroups.map(({ title, icon, items }, index) => {
-          const Icon = icons[icon] ?? Sparkles
+      <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
+        {skillGroups.map(({ title, icon, items }) => {
+          const Icon = icons[icon]
           return (
-            <Reveal key={title} delayMs={index * 70}>
-              <div className="skill-panel rounded-[var(--radius-xl)] border-2 border-theme bg-surface dark:bg-surface-muted p-8 h-full">
-                <div className="flex items-center gap-3 mb-5">
-                  <span className="skill-icon-ring flex h-12 w-12 items-center justify-center rounded-[var(--radius-lg)] border-2 border-[color-mix(in_oklch,var(--accent)_35%,var(--border))] bg-[var(--accent-soft)] text-[var(--accent)] shadow-[var(--retro-shadow-sm)]">
-                    <Icon size={22} strokeWidth={1.72} />
-                  </span>
-                  <h3 className="text-lg font-bold text-theme">{title}</h3>
-                </div>
-
-                <ul className="space-y-3 text-muted">
-                  {items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-2 before:content-[''] before:w-2 before:h-2 before:rounded-[var(--radius-sm)] before:bg-[var(--accent)] before:opacity-90 before:shrink-0 before:border before:border-theme"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <Reveal key={title} className="border-t-2 border-[var(--accent-fill)] pt-6">
+              <h3 className="type-item text-theme mb-4 flex items-center gap-2">
+                {Icon && <Icon size={20} strokeWidth={1.8} className="text-[var(--accent)] shrink-0" aria-hidden />}
+                {title}
+              </h3>
+              <ul className="space-y-2 text-muted">
+                {items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </Reveal>
           )
         })}

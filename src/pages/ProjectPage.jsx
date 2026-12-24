@@ -4,12 +4,10 @@ import Reveal from "../components/Reveal"
 import ProjectLinks from "../components/ProjectLinks"
 import ProjectScreenshotGallery from "../components/ProjectScreenshotGallery"
 import TechTags from "../components/TechTags"
-import { projectIcon } from "../lib/projectIcons"
 import { buildScreenshotFigures } from "../lib/projectImages"
 import { goProjects } from "../router/useRoute"
 
 export default function ProjectPage({ project }) {
-  const { Icon } = projectIcon(project.icon)
   const figures = useMemo(
     () => buildScreenshotFigures(project.slug, project.screenshots ?? []),
     [project.slug, project.screenshots],
@@ -24,48 +22,53 @@ export default function ProjectPage({ project }) {
           <button
             type="button"
             onClick={goProjects}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-[var(--accent)] transition-colors mb-10 cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-[var(--accent)] transition-colors mb-12 cursor-pointer"
           >
             <ArrowLeft size={18} strokeWidth={1.85} aria-hidden />
             Back to all projects
           </button>
 
-          <div className="flex flex-wrap items-start gap-4 mb-6">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-[var(--radius-lg)] bg-[var(--accent-soft)] border-2 border-[color-mix(in_oklch,var(--accent)_35%,var(--border))] text-[var(--accent)] shadow-[var(--shadow-card)]">
-              <Icon size={28} strokeWidth={1.65} aria-hidden />
-            </span>
-            {project.highlight && (
-              <span className="text-[0.65rem] font-bold uppercase tracking-[0.22em] px-2 py-1 rounded-[var(--radius-sm)] border-2 border-theme bg-surface-muted text-muted">
-                {project.highlight}
-              </span>
-            )}
-          </div>
-
-          <h1 className="text-4xl md:text-5xl font-bold text-theme tracking-normal mb-2">
+          <h1 className="type-page text-theme mb-2">
             {project.title}
           </h1>
           <p className="text-lg font-semibold text-[var(--accent)] mb-6">{project.subtitle}</p>
 
-          <TechTags tech={project.tech} className="mb-8" />
+          <TechTags tech={project.tech} className="mb-6" />
 
           <ProjectLinks
             github={project.github}
             demo={project.demo}
             demoLabel={project.demoLabel}
-            className="mb-10"
+            className="mb-16"
           />
         </Reveal>
 
-        <Reveal delayMs={60}>
-          <section className="mb-14 md:mb-16">
-            <h2 className="section-label mb-4">Overview</h2>
+        <Reveal>
+          <section className="mb-16">
+            <h2 className="section-label mb-6">Overview</h2>
             <p className="text-muted text-lg leading-relaxed">{project.overview ?? project.description}</p>
           </section>
         </Reveal>
 
+        {project.contributions?.length > 0 && (
+          <Reveal>
+            <section className="mb-16">
+              <h2 className="section-label mb-6">What I built</h2>
+              <div className="grid md:grid-cols-2 gap-12 lg:gap-x-16">
+                {project.contributions.map(({ title, body }) => (
+                  <div key={title} className="border-t-2 border-[var(--accent-fill)] pt-6">
+                    <h3 className="type-item text-theme mb-2">{title}</h3>
+                    <p className="text-muted leading-relaxed">{body}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        )}
+
         {figures.length > 0 ? (
-          <Reveal delayMs={90}>
-            <section className="mb-14 md:mb-16">
+          <Reveal>
+            <section className="mb-16">
               <h2 className="section-label mb-6">Screenshots</h2>
               <ProjectScreenshotGallery
                 key={project.slug}
@@ -82,7 +85,7 @@ export default function ProjectPage({ project }) {
         ) : null}
 
         {snippets.length > 0 && (
-          <Reveal delayMs={120}>
+          <Reveal>
             <section>
               <h2 className="section-label mb-6">Code snippets</h2>
               <div className="space-y-8">
@@ -90,7 +93,7 @@ export default function ProjectPage({ project }) {
                   <div key={snippet.title}>
                     <h3 className="text-lg font-bold text-theme mb-2">{snippet.title}</h3>
                     {snippet.caption && (
-                      <p className="text-muted text-sm mb-3 leading-relaxed">{snippet.caption}</p>
+                      <p className="text-muted text-sm mb-4 leading-relaxed">{snippet.caption}</p>
                     )}
                     <pre className="code-snippet">
                       <code className={`language-${snippet.language ?? "text"}`}>{snippet.code}</code>

@@ -11,9 +11,9 @@ test("every project uses an icon defined in projectIcons", () => {
   }
 })
 
-test("every home section has menu, label, and title copy, and a matching section id", () => {
+test("every home section has menu and title copy, and a matching section id", () => {
   for (const [id, copy] of Object.entries(sections)) {
-    for (const field of ["nav", "label", "title"]) {
+    for (const field of ["nav", "title"]) {
       assert.ok(copy[field]?.trim(), `sections.${id}.${field} is empty`)
     }
     const file = `../src/sections/${id[0].toUpperCase()}${id.slice(1)}.jsx`
