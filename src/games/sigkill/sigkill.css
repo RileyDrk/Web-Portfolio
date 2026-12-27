@@ -1,0 +1,248 @@
+.sigkill {
+  --sigkill-red: #d7263d;
+  --sigkill-violet: #8f6ad0;
+}
+
+.sigkill-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sigkill-stat {
+  display: grid;
+  gap: 0.3rem;
+}
+
+/* Fixed width, so a longer weapon name doesn't move everything after it. */
+.sigkill-stat--weapon {
+  width: 10rem;
+}
+
+.sigkill-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.sigkill-value {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sigkill-pips {
+  display: flex;
+  gap: 4px;
+}
+
+.sigkill-pips i {
+  width: 1.5rem;
+  height: 0.9rem;
+  border: 2px solid var(--border);
+}
+
+.sigkill-pips i[data-full] {
+  border-color: var(--sigkill-red);
+  background: var(--sigkill-red);
+}
+
+.sigkill-meter {
+  width: 8rem;
+  height: 0.9rem;
+  border: 2px solid var(--border);
+}
+
+.sigkill-meter i {
+  display: block;
+  height: 100%;
+  background: var(--sigkill-violet);
+  transform-origin: left;
+}
+
+.sigkill-meter[data-active] {
+  border-color: var(--sigkill-violet);
+}
+
+.sigkill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-left: auto;
+  font-size: 0.85rem;
+}
+
+.sigkill-items li {
+  padding: 0.25rem 0.55rem;
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+
+.sigkill-items li[data-empty] {
+  color: var(--text-muted);
+  border-color: var(--border-muted);
+}
+
+.sigkill-items li[data-active] {
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--accent-foreground);
+}
+
+.sigkill kbd {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  font-weight: 600;
+}
+
+.sigkill-frame {
+  position: relative;
+  border: 2px solid var(--border);
+  background: #14151d;
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.sigkill-frame canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  object-fit: contain;
+}
+
+.sigkill-frame canvas[data-playing] {
+  cursor: crosshair;
+}
+
+/* Fullscreen keeps the HUD and gives the canvas the rest of the screen. */
+.sigkill:fullscreen {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+}
+
+.sigkill:fullscreen .sigkill-frame {
+  flex: 1;
+  min-height: 0;
+}
+
+.sigkill:fullscreen canvas {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.sigkill:fullscreen .sigkill-controls {
+  display: none;
+}
+
+.sigkill-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgb(12 13 20 / 0.78);
+  color: #e8e9f4;
+  text-align: center;
+}
+
+.sigkill-title {
+  font-family: var(--font-mono);
+  font-size: clamp(1.5rem, 1rem + 2.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.sigkill-go {
+  padding: 0.7rem 2rem;
+  cursor: pointer;
+}
+
+.sigkill-choice {
+  display: flex;
+  border: 2px solid #646a94;
+}
+
+.sigkill-choice button {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sigkill-choice button[aria-pressed="true"] {
+  background: #e8e9f4;
+  color: #14151d;
+}
+
+.sigkill-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.sigkill-objective {
+  flex: 1 1 18rem;
+  font-weight: 600;
+}
+
+.sigkill-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.sigkill-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.sigkill-buttons button:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.sigkill-buttons button[aria-pressed="true"] {
+  background: var(--accent-fill);
+  color: var(--accent-foreground);
+}
+
+.sigkill-buttons button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sigkill-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.sigkill-controls div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.sigkill-controls kbd {
+  color: var(--text);
+}

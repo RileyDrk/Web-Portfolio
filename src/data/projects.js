@@ -11,14 +11,22 @@ export const projects = [
     title: "SIGKILL",
     subtitle: "Top-down twin-stick shooter · team of 4 · Fall 2026",
     description:
-      "A fast top-down shooter inspired by Hotline Miami: a fed-up computer science student fights through a factory and a data centre to shut down the AI running it. One hit kills, so time slow and a dash are how you survive.",
+      "A fast top-down shooter inspired by Hotline Miami: a fed-up computer science student fights through a factory and a data centre to shut down the AI running it. You can only take a hit or two, so time slow and a dash are how you survive.",
     overview:
-      "SIGKILL was the COMP4300 (Game Programming) final project, built in C++ with SFML and ImGui by a team of four. The core loop comes from Hotline Miami: enemies die in one hit and so does the player on Normal, so every room is a puzzle you read before you act. Time slow (inspired by F.E.A.R.) and a dash give the player room to plan. Enemies stay passive until ray-cast line of sight finds the player; turrets fire on sight, and mobile enemies follow a vector-field path to the player. The player picks up a pistol, shotgun, SMG, a grenade launcher that bounces off walls, and a railgun that passes through multiple enemies, plus power-ups for rage, speed, infinite ammo, and a shield. Progress runs through an overworld map with saved progress, and every level is built in an in-game ImGui level editor. The final level is a boss fight against the AI core, with homing missiles that steer toward the player.",
+      "SIGKILL was the COMP4300 (Game Programming) final project, built in C++ with SFML and ImGui by a team of four. The core loop comes from Hotline Miami: fights are fast and health is scarce. Most enemies go down in two or three hits, and the player survives only two on Normal and one on Hard, so every room is a puzzle you read before you act. Time slow (inspired by F.E.A.R.) and a dash give the player room to plan. Enemies stay passive until ray-cast line of sight finds the player; turrets fire on sight, and mobile enemies follow a vector-field path to the player. The player picks up a pistol, shotgun, SMG, a grenade launcher that bounces off walls, and a railgun that passes through multiple enemies, plus power-ups for rage, speed, infinite ammo, and a shield. Progress runs through an overworld map with saved progress, and every level is built in an in-game ImGui level editor. The final level is a boss fight against the AI core, with homing missiles that steer toward the player.",
     tech: ["C++", "SFML", "ImGui", "GLSL shaders", "Game design"],
     demo: "https://www.youtube.com/watch?v=9fGoqw9Gr2c",
     demoLabel: "Watch trailer",
     highlight: "Course Final",
     icon: "game",
+    play: {
+      game: "sigkill",
+      needsMouse: true,
+      intro:
+        "The game's first level, Loading Dock, rebuilt in JavaScript with our original art, level layout, and enemy behaviour. Find a weapon, collect the two keycards, and reach the exit. Press F while you play to see the flow field the enemies use to find you.",
+      note:
+        "This is a JavaScript rewrite of one level, not a perfect copy of the C++ game. The main mechanics, like enemy pathfinding, weapons, dash, and time slow, are carried straight over from the original code, but some details differ and there is no music, overworld, or boss fight.",
+    },
     screenshots: [
       {
         src: "projects/sigkill/title-screen.jpg",
@@ -160,6 +168,13 @@ bool Scene_Play::canWalk(const Vec2f& from, const Vec2f& to, const Vec2f& halfSi
     tech: ["Java", "Swing", "OOP", "Game logic"],
     highlight: "Course Project",
     icon: "blokus",
+    play: {
+      game: "blokus",
+      intro:
+        "Play against three computer players that use the same move heuristic shown below. Cover your corner first. After that, every piece has to touch one of your own at a corner, but never along an edge.",
+      note:
+        "This is a JavaScript rewrite, not a perfect copy of the Java game. The rules, scoring, and computer players are carried straight over from the original code, but the interface is new and there are no saved games or 2 and 3 player modes.",
+    },
     screenshots: [
       {
         src: "projects/blokus/screenshot-1.png",

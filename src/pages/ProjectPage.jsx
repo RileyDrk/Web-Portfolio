@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react"
 import { ArrowLeft } from "lucide-react"
 import Reveal from "../components/Reveal"
+import PlayableGame from "../components/PlayableGame"
 import ProjectLinks from "../components/ProjectLinks"
 import ProjectScreenshotGallery from "../components/ProjectScreenshotGallery"
 import TechTags from "../components/TechTags"
@@ -49,6 +50,13 @@ export default function ProjectPage({ project }) {
             <p className="text-muted text-lg leading-relaxed">{project.overview ?? project.description}</p>
           </section>
         </Reveal>
+
+        {project.play && (
+          <section className="mb-16">
+            <h2 className="section-label mb-6">Play it here</h2>
+            <PlayableGame key={project.slug} title={project.title} {...project.play} />
+          </section>
+        )}
 
         {project.contributions?.length > 0 && (
           <Reveal>

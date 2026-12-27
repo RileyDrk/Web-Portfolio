@@ -57,6 +57,7 @@ There is one app, run from the repository root.
 src/
   assets/       Imported images bundled by Vite
   components/   Reusable interface components (Section, TechTags, ThemeToggle, Footer, ...)
+  games/        Playable browser games, one folder each, loaded only when someone presses Play
   data/         Portfolio content (site.js holds the page copy and contact details)
   hooks/        React hooks (useTheme)
   lib/          Shared URL, image, icon, and download helpers
@@ -114,6 +115,14 @@ Place the corresponding image at `public/projects/new-project/screenshot-1.png`.
 Every entry appears on the all-projects page automatically. The home carousel displays the first 10 entries in the `projects` array, or all entries if there are fewer than 10. Reorder the array to choose which projects appear first; the `homeProjects` export applies the limit.
 
 Optional fields include `github`, `demo`, `demoLabel`, `highlight`, and `snippets`. Each snippet accepts `title`, `language`, `caption`, and `code`.
+
+### Playable games
+
+Set `play: { game, intro, note }` on a project to add a "Play it here" section to its page. `note` is the optional disclaimer under the intro. `game` is a key in [games/index.js](src/games/index.js), which maps it to a component that downloads only when someone presses Play. Blokus keeps its rules and computer players in [engine.js](src/games/blokus/engine.js), separate from the interface.
+
+Set `needsMouse: true` for games that can't be played by touch; phones and tablets get a short note instead of the Play button.
+
+SIGKILL is split the same way: [engine.js](src/games/sigkill/engine.js) is the simulation, [render.js](src/games/sigkill/render.js) draws it. Its sprites, level, and sounds in `src/games/sigkill/assets/` are generated from the C++ project by [pack-sigkill.py](scripts/pack-sigkill.py); edit them there, not by hand.
 
 ### Card images
 
