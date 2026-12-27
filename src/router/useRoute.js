@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { parseRoute } from "./routes"
 
-/** Hash routes: #/projects and #/projects/<slug>. Section anchors stay on the home page. */
+/** Hash routes: #/projects, #/projects/<slug>, and #/photos. Section anchors stay on the home page. */
 export function readRoute() {
   return parseRoute({
     hash: window.location.hash,
@@ -16,6 +16,10 @@ export function projectHref(slug) {
 
 export function projectsHref() {
   return "#/projects"
+}
+
+export function photosHref() {
+  return "#/photos"
 }
 
 export function goProjects() {

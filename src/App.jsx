@@ -1,10 +1,12 @@
 import { useEffect } from "react"
 import Navbar from "./components/Navbar"
-import BackgroundDecals from "./components/BackgroundDecals"
+import Footer from "./components/Footer"
 import HomePage from "./pages/HomePage"
 import ProjectPage from "./pages/ProjectPage"
 import ProjectsPage from "./pages/ProjectsPage"
+import PhotosPage from "./pages/PhotosPage"
 import { getProjectBySlug } from "./data/projects"
+import { profile } from "./data/site"
 import { goHome, useRoute } from "./router/useRoute"
 
 export default function App() {
@@ -13,8 +15,9 @@ export default function App() {
 
   useEffect(() => {
     document.title = project
-      ? `${project.title} | Riley Drake`
-      : route.page === "projects" ? "Projects | Riley Drake" : "Riley Drake | Portfolio"
+      ? `${project.title} | ${profile.name}`
+      : route.page === "projects" ? `Projects | ${profile.name}`
+        : route.page === "photos" ? `Photos | ${profile.name}` : `${profile.name} | Portfolio`
     const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
     if (route.page === "project") {
       if (!project) {
@@ -26,7 +29,7 @@ export default function App() {
     }
 
     const hash = window.location.hash
-    if (!hash || hash.startsWith("#/projects")) {
+    if (!hash || hash.startsWith("#/")) {
       window.scrollTo({ top: 0, behavior })
       return
     }
@@ -37,7 +40,6 @@ export default function App() {
 
   return (
     <div className="bg-theme text-theme min-h-screen transition-[background-color,color] duration-500 ease-out relative">
-      <BackgroundDecals />
       <a href="#main-content" className="skip-link" onClick={(event) => {
         event.preventDefault()
         document.getElementById("main-content")?.focus()
@@ -50,10 +52,14 @@ export default function App() {
           <ProjectPage key={project.slug} project={project} />
         ) : route.page === "projects" ? (
           <ProjectsPage />
+        ) : route.page === "photos" ? (
+          <PhotosPage />
         ) : (
           <HomePage />
         )}
       </main>
+
+      <Footer />
     </div>
   )
 }

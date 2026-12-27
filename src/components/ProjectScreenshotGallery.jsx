@@ -94,7 +94,7 @@ export default function ProjectScreenshotGallery({ figures, onVisibleChange }) {
             <p className="text-sm text-muted leading-relaxed">{current.caption}</p>
           ) : null}
           {hasMultiple ? (
-            <p aria-live="polite" aria-atomic="true" className="text-xs font-semibold uppercase tracking-[0.18em] text-muted mt-3">
+            <p aria-live="polite" aria-atomic="true" className="text-xs font-semibold uppercase tracking-[0.18em] text-muted mt-4">
               {currentIndex + 1} of {slides.length}
             </p>
           ) : null}

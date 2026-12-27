@@ -5,23 +5,13 @@ export const skillGroups = [
     items: ["Python", "Java", "C", "C++", "JavaScript"],
   },
   {
-    title: "Web",
+    title: "Frameworks & libraries",
     icon: "layers",
-    items: ["HTML", "CSS", "React"],
+    items: ["React", "Vite", "Tailwind CSS", "HTML & CSS", "Qt/QML", "SFML", "ImGui", "Java Swing"],
   },
   {
     title: "Systems & tools",
-    icon: "sparkles",
-    items: ["Linux", "Ubuntu", "Windows", "Git & GitHub", "NGINX", "SSL", "AMP", "SteamCMD"],
-  },
-  {
-    title: "Professional",
-    icon: "professional",
-    items: [
-      "Team development",
-      "Clear communication",
-      "Organization & time management",
-      "Microsoft Office (Word, Excel, PowerPoint)",
-    ],
+    icon: "wrench",
+    items: ["Linux (Ubuntu)", "Windows", "Git & GitHub", "NGINX", "SSL certificates", "AMP", "SteamCMD"],
   },
 ]

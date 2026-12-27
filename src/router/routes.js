@@ -7,6 +7,7 @@ export function parseRoute({ hash = "", pathname = "/", base = "/" } = {}) {
   const routePath = hash ? hash.slice(1) : path
 
   if (/^\/projects\/?$/.test(routePath)) return { page: "projects" }
+  if (/^\/photos\/?$/.test(routePath)) return { page: "photos" }
 
   const match = routePath.match(/^\/projects\/([^/?#]+)\/?$/)
   if (match) {

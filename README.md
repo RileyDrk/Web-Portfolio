@@ -6,7 +6,8 @@ My personal portfolio, showcasing software projects, technical skills, and invol
 
 ## Features
 
-- A home page with a scrollable carousel of up to 10 projects, an introduction, skills, community involvement, and contact information.
+- A home page that leads with a scrollable carousel of up to 10 projects, followed by an introduction, skills, community involvement, and contact information.
+- Hero links to the projects, résumé, and GitHub, plus a site-wide footer.
 - An all-projects page with visual cards and individual project pages for write-ups, screenshots, code snippets, and links.
 - Screenshot covers with illustrated icon fallbacks.
 - Light and dark themes, responsive layouts, and reduced-motion support.
@@ -46,7 +47,7 @@ Run these from the repository root:
 | `npm run build` | Build the site into `dist/`. |
 | `npm run preview` | Serve the existing build locally for inspection. |
 | `npm run lint` | Run ESLint. |
-| `npm test` | Check routing and portfolio asset integrity. |
+| `npm test` | Check routing, portfolio assets, icons, and site copy. |
 
 ## Repository layout
 
@@ -55,13 +56,15 @@ There is one app, run from the repository root.
 ```text
 src/
   assets/       Imported images bundled by Vite
-  components/   Reusable interface components
-  data/         Portfolio content
-  lib/          Shared URL, image, and download helpers
+  components/   Reusable interface components (Section, TechTags, ThemeToggle, Footer, ...)
+  games/        Playable browser games, one folder each, loaded only when someone presses Play
+  data/         Portfolio content (site.js holds the page copy and contact details)
+  hooks/        React hooks (useTheme)
+  lib/          Shared URL, image, icon, and download helpers
   pages/        Home, project listing, and project detail pages
   router/       Hash routing
   sections/     Sections composed into the home page
-  styles/       Global styles and light/dark theme tokens
+  styles/       global.css imports theme.css (colour tokens), base.css, decor.css, components.css, hero.css
 public/         Static files served as-is: resume, favicon, project screenshots
 .github/        Deployment workflow
 ```
@@ -76,12 +79,11 @@ public/         Static files served as-is: resume, favicon, project screenshots
 | Biography, education, résumé link | [about.js](src/data/about.js) |
 | Skills | [skills.js](src/data/skills.js) |
 | Clubs and organizations | [organizations.js](src/data/organizations.js) |
-| Hero introduction | [Hero.jsx](src/sections/Hero.jsx) |
-| Email and public asset URL helpers | [urls.js](src/lib/urls.js) |
-| Displayed email addresses | [Contact.jsx](src/sections/Contact.jsx) |
-| Global styles and color themes | [global.css](src/styles/global.css) |
-| Portrait | [hero-city.jpg](src/assets/hero-city.jpg) |
-| Hero carousel photos | [heroPhotos.js](src/data/heroPhotos.js) |
+| Hero text, section headings and intros, email addresses, GitHub link | [site.js](src/data/site.js) |
+| Order of the home sections | [HomePage.jsx](src/pages/HomePage.jsx) (keep [site.js](src/data/site.js) `sections` in the same order: it drives the menu) |
+| Project icons and fallback cover artwork | [projectIcons.js](src/lib/projectIcons.js) |
+| Colour themes | [theme.css](src/styles/theme.css) |
+| Photos (home strip and Photos page) | Drop files in `src/assets/photos/`; names and descriptions in [photoDetails.js](src/data/photoDetails.js) |
 | Downloadable résumé | [Riley Drake Resume.pdf](<public/Riley Drake Resume.pdf>) |
 | Favicon | [favicon.svg](public/favicon.svg) |
 
@@ -114,11 +116,19 @@ Every entry appears on the all-projects page automatically. The home carousel di
 
 Optional fields include `github`, `demo`, `demoLabel`, `highlight`, and `snippets`. Each snippet accepts `title`, `language`, `caption`, and `code`.
 
+### Playable games
+
+Set `play: { game, intro, note }` on a project to add a "Play it here" section to its page. `note` is the optional disclaimer under the intro. `game` is a key in [games/index.js](src/games/index.js), which maps it to a component that downloads only when someone presses Play. Blokus keeps its rules and computer players in [engine.js](src/games/blokus/engine.js), separate from the interface.
+
+Set `needsMouse: true` for games that can't be played by touch; phones and tablets get a short note instead of the Play button.
+
+SIGKILL is split the same way: [engine.js](src/games/sigkill/engine.js) is the simulation, [render.js](src/games/sigkill/render.js) draws it. Its sprites, level, and sounds in `src/games/sigkill/assets/` are generated from the C++ project by [pack-sigkill.py](scripts/pack-sigkill.py); edit them there, not by hand.
+
 ### Card images
 
 Cards use the first configured screenshot by default. Set `cover: { src, alt }` on a project to choose a separate card image. If no image is configured or the image fails to load, the card displays an illustrated icon.
 
-The available fallback icon types are `blokus`, `weather`, `portfolio`, `server`, `telemetry`, and `search`. Cover artwork is defined in [ProjectCover.jsx](src/components/ProjectCover.jsx); card and detail-page icons are mapped in [ProjectCard.jsx](src/components/ProjectCard.jsx) and [ProjectPage.jsx](src/pages/ProjectPage.jsx).
+The available icon types are `game`, `blokus`, `weather`, `portfolio`, `server`, `telemetry`, and `search`, all defined in [projectIcons.js](src/lib/projectIcons.js). Add an entry there to create a new one; `npm test` checks that every project uses a defined icon.
 
 ## Navigation
 
@@ -126,7 +136,7 @@ The main links use hash routes, which work with static hosting:
 
 - `#/projects` opens all projects.
 - `#/projects/<slug>` opens a project's full page.
-- Home section anchors include `#about`, `#skills`, `#organizations`, and `#contact`.
+- Home section anchors include `#projects`, `#about`, `#skills`, `#organizations`, and `#contact`.
 
 Routing is implemented in [useRoute.js](src/router/useRoute.js).
 

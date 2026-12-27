@@ -1,0 +1,73 @@
+/* Colour tokens: light by default, .dark on <html> for the dark theme. */
+
+/* Onyx black, royal purple, and tropical mint. */
+:root {
+  color-scheme: light;
+  /* Plex Sans for reading; JetBrains Mono for headings, labels, tags, and code. */
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+
+  /* Type scale: display (hero) > page title > section > item. */
+  --text-display: clamp(2.6rem, 1.6rem + 4vw, 4.5rem);
+  --text-page: clamp(2.2rem, 1.6rem + 2.4vw, 3.25rem);
+  --text-section: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-item: 1.25rem;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-theme: 0.35s;
+  /* Near-square corners: they match the hard offset shadows and terminal styling. */
+  --radius-sm: 0;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
+
+  --onyx-black: #111214;
+  --royal-purple: #7851a9;
+  --tropical-mint: #b8e4d5;
+  --ink-purple: #70449f;
+  --ink-mint: #286350;
+  --bg: #f1f8f5;
+  --surface: #fcfefd;
+  --surface-muted: #e4efea;
+  --text: var(--onyx-black);
+  --text-muted: #4d5e57;
+  --border: #8b9c95;
+  --accent: var(--ink-purple);
+  --accent-fill: var(--royal-purple);
+  --accent-secondary: var(--ink-mint);
+  --accent-soft: color-mix(in srgb, var(--royal-purple) 12%, transparent);
+  --accent-foreground: #ffffff;
+  --highlight: var(--ink-mint);
+  --highlight-soft: color-mix(in srgb, var(--tropical-mint) 42%, transparent);
+  --border-muted: color-mix(in srgb, var(--border) 18%, transparent);
+  --border-section: color-mix(in srgb, var(--royal-purple) 35%, var(--border));
+  --shadow-ink: color-mix(in srgb, var(--onyx-black) 35%, var(--tropical-mint));
+  --retro-shadow: 3px 3px 0 var(--shadow-ink);
+  --retro-shadow-sm: 2px 2px 0 var(--shadow-ink);
+  --shadow-card: var(--retro-shadow);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: var(--onyx-black);
+  --surface: #151618;
+  --surface-muted: #1b1c1f;
+  --text: #f1f6f3;
+  --text-muted: #bcc8c2;
+  --border: #4b4d52;
+  --ink-purple: #c6a5ed;
+  --ink-mint: var(--tropical-mint);
+  --accent: var(--ink-purple);
+  --accent-fill: var(--royal-purple);
+  --accent-secondary: var(--tropical-mint);
+  --accent-soft: color-mix(in srgb, var(--royal-purple) 18%, transparent);
+  --accent-foreground: #ffffff;
+  --highlight: var(--tropical-mint);
+  --highlight-soft: color-mix(in srgb, var(--tropical-mint) 12%, transparent);
+  --border-muted: color-mix(in srgb, var(--border) 24%, transparent);
+  --border-section: color-mix(in srgb, var(--royal-purple) 18%, var(--border));
+  --shadow-ink: #08090b;
+  --retro-shadow: 5px 5px 0 var(--shadow-ink);
+  --retro-shadow-sm: 3px 3px 0 var(--shadow-ink);
+  --shadow-card: var(--retro-shadow);
+}

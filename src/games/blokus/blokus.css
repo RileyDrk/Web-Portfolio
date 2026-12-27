@@ -1,0 +1,243 @@
+/* Player colours come from the original Java palette. */
+.blokus {
+  --blokus-1: #0067a5;
+  --blokus-2: #f04923;
+  --blokus-3: #00a86b;
+  --blokus-4: #ffbf00;
+}
+
+.dark .blokus {
+  --blokus-1: #2b8fd0;
+}
+
+.blokus-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Two lines reserved, so a longer message never moves the board. */
+.blokus-status {
+  flex: 1 1 18rem;
+  display: flex;
+  align-items: center;
+  min-height: 3em;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.blokus-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.blokus-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 800px) {
+  .blokus-layout {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    align-items: start;
+  }
+}
+
+.blokus-board {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--retro-shadow-sm);
+}
+
+.blokus-board svg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* While a piece is selected, dragging on the board moves it instead of scrolling the page. */
+.blokus-board svg[data-active] {
+  cursor: pointer;
+  touch-action: none;
+}
+
+.blokus-grid {
+  fill: none;
+  stroke: var(--border);
+  stroke-opacity: 0.4;
+  stroke-width: 0.03;
+}
+
+.blokus-square {
+  stroke: var(--surface);
+  stroke-width: 0.08;
+}
+
+.blokus-last {
+  fill: #fff;
+  fill-opacity: 0.35;
+  pointer-events: none;
+}
+
+.blokus-hint {
+  fill: none;
+  stroke-width: 0.16;
+}
+
+.blokus-preview {
+  fill-opacity: 0.75;
+  stroke-width: 0.06;
+}
+
+.blokus-preview--bad {
+  fill-opacity: 0.18;
+  stroke-dasharray: 0.2 0.14;
+}
+
+.blokus-side {
+  display: grid;
+  gap: 1rem;
+}
+
+.blokus-scores {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.blokus-scores li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.35rem 0.75rem;
+}
+
+.blokus-scores li[data-current] {
+  background: var(--accent-soft);
+  font-weight: 700;
+}
+
+.blokus-swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.blokus-out {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.blokus-points {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* On small screens the pieces sit right under the board, with compact scores below them. */
+@media (max-width: 799px) {
+  .blokus-scores {
+    order: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.blokus-tray {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border: 2px solid var(--border);
+  background: var(--surface);
+}
+
+.blokus-tray button {
+  aspect-ratio: 1;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.blokus-tray button:hover {
+  background: var(--surface-muted);
+}
+
+.blokus-tray button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent-fill);
+}
+
+.blokus-tray button:disabled {
+  visibility: hidden;
+}
+
+.blokus-tray svg {
+  width: 100%;
+  height: 100%;
+}
+
+.blokus-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+.blokus-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.blokus-button:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.blokus-button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.blokus-button kbd {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+@media (hover: none) {
+  .blokus-button kbd {
+    display: none;
+  }
+}
+
+.blokus-toggle {
+  display: flex;
+  border: 2px solid var(--border);
+}
+
+.blokus-toggle button {
+  min-height: 2.5rem;
+  padding: 0 0.8rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.blokus-toggle button[aria-pressed="true"] {
+  background: var(--accent-fill);
+  color: var(--accent-foreground);
+}
