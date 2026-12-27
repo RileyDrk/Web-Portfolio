@@ -461,10 +461,17 @@ private int countNewCorners(MoveOption move, Piece test, int playerIdx) {
     description:
       "A self-managed home lab hosting websites, applications, and game servers, with AMP server management.",
     overview:
-      "I host game servers for my friends and me to play games such as Minecraft, Project Zomboid, and Rust. The same server also hosts this site and my other web projects using NGINX.",
-    tech: ["Ubuntu", "NGINX", "AMP", "SteamCMD", "SSL"],
+      "I host game servers for my friends and me to play games such as Minecraft, Project Zomboid, and Rust. The same server also hosts this site and my other web projects, each in its own Docker container behind Nginx Proxy Manager.",
+    tech: ["Ubuntu", "Docker", "NGINX", "Nginx Proxy Manager", "AMP", "SteamCMD", "SSL"],
     highlight: "Solo Build",
     icon: "server",
+    screenshots: [
+      {
+        src: "projects/nginx-hosting-server/terminal.png",
+        alt: "Terminal on the home server showing Kubuntu 26.04 system details, five Docker containers that have been up for three days, and the Java and AMP processes",
+        caption: "The server's specs, the Docker containers running my sites, and the AMP and game server processes.",
+      },
+    ],
   },
 ]
 
