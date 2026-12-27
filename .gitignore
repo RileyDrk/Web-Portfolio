@@ -12,10 +12,6 @@ dist
 dist-ssr
 *.local
 
-# Claude Code worktrees
-.claude/worktrees/
-.claude
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
